@@ -1,6 +1,6 @@
 [package]
 name = "stencil3"
-version = "3.0.0-alpha.12"
+version = "3.0.0-alpha.13"
 edition = "2024"
 description = "Map editor for MRT Map data"
 authors = ["MRT Mapping Services", "7d <61975820+iiiii7d@users.noreply.github.com>"]
@@ -53,7 +53,7 @@ jiff = "=1.0.3"
 
 bimap = { version = "=0.6.3", features = ["serde"] }
 strum = { version = "=0.28.0", features = ["derive"] }
-geo = { version = "=0.33.1", features = ["use-serde"] }
+geo = { version = "=0.33.1" }
 lru = "=0.19.2"
 #semver = "=1.0.28"
 rand = "=0.10.4"

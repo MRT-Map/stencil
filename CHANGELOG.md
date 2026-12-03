@@ -4,6 +4,11 @@
 
 - Directly download namespace files from GitHub repositories
 
+## v3.0.0-alpha.13 (20261203)
+
+- upgrade dependencies
+  - upgrade `egui` to 0.37 
+
 ## v3.0.0-alpha.12 (20261107)
 
 - upgrade dependencies
