@@ -49,6 +49,7 @@ fn main() -> eframe::Result<()> {
                 .with_title_shown(false)
                 .with_titlebar_shown(false),
             persistence_path: Some(FOLDERS.in_data_dir("eframe.json")),
+            clipboard_shortcuts: false,
             ..app.settings.ui.get_native_options()
         },
         Box::new(|cc| Ok(Box::new(app.init_cc(cc)))),
