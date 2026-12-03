@@ -223,8 +223,8 @@ jobs:
           subject-path: dist/*
       - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4  # zizmor: ignore[superfluous-actions]
         with:
-          tag_name: ${{ needs.changelog-version.outputs.version }}
-          name: ${{ needs.changelog-version.outputs.version }}
+          tag_name: v${{ needs.changelog-version.outputs.version }}
+          name: v${{ needs.changelog-version.outputs.version }}
           body: ${{ needs.changelog-version.outputs.changelog }}
           files: dist/*
           prerelease: true
