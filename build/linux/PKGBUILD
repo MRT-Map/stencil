@@ -9,8 +9,8 @@ license=('GPL-3.0-only')
 url="https://github.com/mrt-map/stencil3"
 source_x86_64=("$pkgname-$pkgver.deb::$url/releases/download/v${pkgver//_/-}/stencil3_${pkgver//_/-}_amd64.deb")
 source_aarch64=("$pkgname-$pkgver.deb::$url/releases/download/v${pkgver//_/-}/stencil3_${pkgver//_/-}_arm64.deb")
-sha256sums_x86_64=('d4c14344e810478c9b9ad63354edc84e05ad1afcf8e201546ae549284c49eaf3')
-sha256sums_aarch64=('70ef95fa7a1f9902632d06f33c5e6023c5cd1d15fc61d75b8f1237e3f15db9a1')
+sha256sums_x86_64=('315a6f16649e08a053bd51963cefdfc6db863c186f3041d188b96dfe072f8487')
+sha256sums_aarch64=('868174b734811c926067b07c2de9a491d63ea93f3867810b47494b3efd171748')
 
 if [[ -f PKGBUILD ]]; then
     cp PKGBUILD stencil3.install

@@ -1,6 +1,6 @@
 cask "stencil3" do
   version "3.0.0-alpha.13"
-  sha256 "33c3ad50dc74de038bb284f49fbbf0d6368a8d6a5c1539d7b5245b948b345b9b"
+  sha256 "52e96230bf9e2746ac9cada5140a092d9a095a7389e5e243d307a7ee3f8e4c53"
 
   url "https://github.com/MRT-Map/stencil3/releases/download/v#{version}/stencil3-#{version}.dmg"
   name "stencil3"
