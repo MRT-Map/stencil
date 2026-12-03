@@ -40,10 +40,14 @@ fn main() -> eframe::Result<()> {
     eframe::run_native(
         "Stencil3",
         eframe::NativeOptions {
-            viewport: egui::ViewportBuilder::default().with_icon(
-                eframe::icon_data::from_png_bytes(include_bytes!("../assets/icons/icon.png"))
-                    .unwrap(),
-            ),
+            viewport: egui::ViewportBuilder::default()
+                .with_icon(
+                    eframe::icon_data::from_png_bytes(include_bytes!("../assets/icons/icon.png"))
+                        .unwrap(),
+                )
+                .with_fullsize_content_view(true)
+                .with_title_shown(false)
+                .with_titlebar_shown(false),
             persistence_path: Some(FOLDERS.in_data_dir("eframe.json")),
             ..app.settings.ui.get_native_options()
         },
@@ -98,10 +102,10 @@ impl eframe::App for App {
         self.ui.notifs.process_notifs(&self.settings.misc);
         self.autosave(ctx);
     }
-    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let start = Instant::now();
 
-        self.menu_bar(ui);
+        self.menu_bar(ui, frame);
         self.dock(ui);
         self.popups(ui);
         self.notifs(ui);

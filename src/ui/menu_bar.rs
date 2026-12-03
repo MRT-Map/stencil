@@ -36,9 +36,15 @@ impl App {
 impl App {
     #[tracing::instrument(skip_all)]
     #[expect(clippy::too_many_lines)]
-    pub fn menu_bar(&mut self, ui: &mut egui::Ui) {
+    pub fn menu_bar(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         egui::Panel::top("menu").show(ui, |ui| {
             egui::MenuBar::new().ui(ui, |ui| {
+                #[cfg(target_os = "macos")]
+                if ui.input(|i| i.viewport().fullscreen) != Some(true) {
+                    let (rect, _) =
+                        ui.allocate_at_least(egui::Vec2::new(64.0, 32.0), egui::Sense::empty());
+                    frame.set_traffic_lights_position(ui.ctx(), rect.bottom_up_range(), 12.0);
+                }
                 macro_rules! button {
                     ($ui:ident, $label:literal, $action:expr) => {
                         if self.menu_button_fn("menu bar", $ui, $label, Some($action)) {
@@ -155,14 +161,14 @@ impl App {
                 }
                 ui.separator();
 
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::RIGHT), |ui| {
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ui.label(format!(
                         "ms/frame: {:.3}",
                         self.ui.mspf.average().unwrap_or_default()
                     ));
                     ui.separator();
 
-                    ui.with_layout(egui::Layout::left_to_right(egui::Align::LEFT), |ui| {
+                    ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
                         egui::ScrollArea::horizontal()
                             .max_width(ui.available_width())
                             .scroll_bar_visibility(ScrollBarVisibility::AlwaysHidden)
