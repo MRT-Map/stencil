@@ -31,6 +31,12 @@ checksum_source = "mise-versions"
 url = "https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/rust-lang/mdBook/releases/assets/468210169"
 
+[tools.mdbook."platforms.windows-arm64"]
+checksum = "sha256:8a6b2421aa522de06d746871d2b8fff9c8d71773467e310a4516d2566e7f2de4"
+checksum_source = "mise-versions"
+url = "https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/rust-lang/mdBook/releases/assets/468210971"
+
 [tools.mdbook."platforms.windows-x64"]
 checksum = "sha256:8a6b2421aa522de06d746871d2b8fff9c8d71773467e310a4516d2566e7f2de4"
 checksum_source = "mise-versions"

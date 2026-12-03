@@ -6,7 +6,10 @@ lockfile_version = 4
 version = "1.1.6"
 backend = "github:boostsecurityio/poutine"
 specifiers = ["1.1.6"]
-unsupported_platforms = ["windows-x64"]
+unsupported_platforms = [
+    "windows-arm64",
+    "windows-x64",
+]
 
 [tools."github:boostsecurityio/poutine"."platforms.linux-arm64"]
 checksum = "sha256:460c90300c6329106b551c150682d12e457365f6436a6cbbd08fe79eb9a98131"
@@ -85,6 +88,12 @@ url = "https://github.com/kjanat/actionlint/releases/download/v1.17.1/actionlint
 url_api = "https://api.github.com/repos/kjanat/actionlint/releases/assets/727137993"
 provenance = "github-attestations"
 
+[tools."github:kjanat/actionlint"."platforms.windows-arm64"]
+checksum = "sha256:dda77255d828995bdb64acc7c42278fb0143703f0775c1cf293b31dff370076b"
+url = "https://github.com/kjanat/actionlint/releases/download/v1.17.1/actionlint_1.17.1_windows_arm64.zip"
+url_api = "https://api.github.com/repos/kjanat/actionlint/releases/assets/727138073"
+provenance = "github-attestations"
+
 [tools."github:kjanat/actionlint"."platforms.windows-x64"]
 checksum = "sha256:7a0e1a2466029df6b57e0e2690951a05339d05155fb7a4be80a8b14dc81586b8"
 url = "https://github.com/kjanat/actionlint/releases/download/v1.17.1/actionlint_1.17.1_windows_amd64.zip"
@@ -124,6 +133,12 @@ repository_ids = { repository = "922514152" }
 [tools.hk."platforms.macos-arm64"]
 checksum = "sha256:82a6ceb4a69bcf9667502f5bdf487a7d1a3aa5078197e981cf0538086d90b778"
 url = "https://github.com/jdx/hk/releases/download/v2.14.0/hk-aarch64-apple-darwin.tar.gz"
+signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
+repository_ids = { repository = "922514152" }
+
+[tools.hk."platforms.windows-arm64"]
+checksum = "sha256:e3769bfd7c702bc9a19880e54896a1570acc039ec485b00b7cbf3ec50c550a05"
+url = "https://github.com/jdx/hk/releases/download/v2.14.0/hk-aarch64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
 
@@ -167,6 +182,12 @@ checksum = "sha256:6f93ddf6524a5771bd4b6ebde11010c6dfee8e3a8906ffebaa8f52f8a0ba1
 checksum_source = "mise-versions"
 url = "https://github.com/apple/pkl/releases/download/0.33.1/pkl-macos-aarch64"
 url_api = "https://api.github.com/repos/apple/pkl/releases/assets/764390310"
+
+[tools.pkl."platforms.windows-arm64"]
+checksum = "sha256:b1da686befc4ce4d92fe81bd2892e7457a505328313380010c4791c7f68d7432"
+checksum_source = "mise-versions"
+url = "https://github.com/apple/pkl/releases/download/0.33.1/pkl-windows-amd64.exe"
+url_api = "https://api.github.com/repos/apple/pkl/releases/assets/764390372"
 
 [tools.pkl."platforms.windows-x64"]
 checksum = "sha256:b1da686befc4ce4d92fe81bd2892e7457a505328313380010c4791c7f68d7432"
@@ -213,6 +234,12 @@ provenance = "github-attestations"
 checksum = "sha256:8b609d38243c6dd6ddd29bf93d02d886eb507383fe4735b1cde73e66e4de4f29"
 url = "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/780655956"
+provenance = "github-attestations"
+
+[tools.zizmor."platforms.windows-arm64"]
+checksum = "sha256:f02ebeedf651da468b4de19d31f0609050af74e11be41dc46d82e355cf44f68b"
+url = "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/780655954"
 provenance = "github-attestations"
 
 [tools.zizmor."platforms.windows-x64"]

@@ -24,7 +24,11 @@ jobs:
         with:
           persist-credentials: false
           submodules: true
-      - run: cargo update
+      - uses: $/.github/actions/mise
+        with:
+          cache: false
+          envs: ''
+
       - id: version
         run: echo "version=$(cargo pkgid | cut -d '@' -f 2)" >> "$GITHUB_OUTPUT"
       - id: changelog
