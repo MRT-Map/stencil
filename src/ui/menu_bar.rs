@@ -36,6 +36,7 @@ impl App {
 impl App {
     #[tracing::instrument(skip_all)]
     #[expect(clippy::too_many_lines)]
+    #[cfg_attr(not(target_os = "macos"), allow(unused_variables))]
     pub fn menu_bar(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         egui::Panel::top("menu").show(ui, |ui| {
             egui::MenuBar::new().ui(ui, |ui| {
