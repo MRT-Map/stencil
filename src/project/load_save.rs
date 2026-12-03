@@ -490,8 +490,7 @@ impl App {
             return;
         };
         if ZonedDateTime::now().duration_since(&last_save)
-            < SignedDuration::from_mins(self.settings.misc.autosave_duration_mins as i64)
-        // TODO change type of this setting?
+            < SignedDuration::from_mins(i64::from(self.settings.misc.autosave_duration_mins))
         {
             return;
         }

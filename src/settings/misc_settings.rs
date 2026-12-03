@@ -11,7 +11,7 @@ use crate::{
 settings! {
     #[derive(Eq)] MiscSettings {
         notif_duration: u64 = 2,
-        autosave_duration_mins: u64 = 2,
+        autosave_duration_mins: u32 = 2,
     }
 }
 impl_load_save!(toml MiscSettings, FOLDERS.in_config_dir("misc.toml"), "# Documentation is at https://mrt-map.github.io/stencil3/doc/Misc-Settings.html");
