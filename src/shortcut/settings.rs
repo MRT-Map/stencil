@@ -9,6 +9,17 @@ use tracing::info;
 
 use crate::{impl_load_save, settings::Settings, shortcut::ShortcutAction, utils::file::FOLDERS};
 
+const MODIFIER_KEYS: [egui::Key; 8] = [
+    egui::Key::AltLeft,
+    egui::Key::AltRight,
+    egui::Key::ShiftLeft,
+    egui::Key::ShiftRight,
+    egui::Key::ControlLeft,
+    egui::Key::ControlRight,
+    egui::Key::SuperLeft,
+    egui::Key::SuperRight,
+];
+
 #[derive(Serialize, Deserialize, Debug)]
 pub struct ShortcutSettings(BiMap<ShortcutAction, egui::KeyboardShortcut>);
 
@@ -205,7 +216,12 @@ impl Settings for ShortcutSettings {
         let ShortcutsTabState::WaitForShortcut(action) = *tab_state else {
             return;
         };
-        let Some(key) = ui.input(|i| i.keys_down.iter().next().copied()) else {
+        let Some(key) = ui.input(|i| {
+            i.keys_down
+                .iter()
+                .find(|k| !MODIFIER_KEYS.contains(k))
+                .copied()
+        }) else {
             return;
         };
         #[cfg_attr(target_os = "macos", expect(unused_mut))]

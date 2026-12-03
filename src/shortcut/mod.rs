@@ -83,7 +83,6 @@ impl App {
                     egui::Key::V => ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaste),
                     _ => continue,
                 }
-                ctx.input_mut(|i| i.consume_shortcut(&shortcut));
                 continue;
             }
 
