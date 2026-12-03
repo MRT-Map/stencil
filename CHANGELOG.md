@@ -7,7 +7,9 @@
 ## v3.0.0-alpha.13 (20261203)
 
 - upgrade dependencies
-  - upgrade `egui` to 0.37 
+  - upgrade `egui` to 0.37
+  - migrate from `chrono` to `jiff`
+- revamp CI
 
 ## v3.0.0-alpha.12 (20261107)
 
