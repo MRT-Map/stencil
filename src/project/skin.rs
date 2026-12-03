@@ -1,15 +1,12 @@
 use std::{collections::HashMap, sync::Arc};
 
-use base64::engine::general_purpose::STANDARD;
-use base64_serde::base64_serde_type;
 use duplicate::duplicate_item;
 use itertools::Itertools;
 use serde::{
     Deserialize, Deserializer, Serialize, Serializer,
     de::{DeserializeOwned, Unexpected},
 };
-
-base64_serde_type!(Base64Standard, STANDARD);
+use serde_with::{base64::Base64, serde_as};
 
 #[expect(clippy::ref_option, clippy::trivially_copy_pass_by_ref)]
 fn serialise_option_color32<S: Serializer>(
@@ -86,6 +83,7 @@ fn deserialise_styles<'de, D: Deserializer<'de>, T: DeserializeOwned>(
         .collect()
 }
 
+#[serde_as]
 #[derive(Serialize, Deserialize, Debug, PartialEq)]
 #[serde(tag = "ty")]
 pub enum AreaStyle {
@@ -129,7 +127,7 @@ pub enum AreaStyle {
     #[serde(rename = "areaCentreImage")]
     CentreImage {
         zoom_multiplier: f32,
-        #[serde(with = "Base64Standard")]
+        #[serde_as(as = "Base64")]
         image: Vec<u8>,
         extension: String,
         size: egui::Vec2,
@@ -180,13 +178,14 @@ pub enum LineStyle {
         offset: f32,
     },
 }
+#[serde_as]
 #[derive(Serialize, Deserialize, Debug, PartialEq)]
 #[serde(tag = "ty")]
 pub enum PointStyle {
     #[serde(rename = "pointImage")]
     Image {
         zoom_multiplier: f32,
-        #[serde(with = "Base64Standard")]
+        #[serde_as(as = "Base64")]
         image: Vec<u8>,
         extension: String,
         size: egui::Vec2,
