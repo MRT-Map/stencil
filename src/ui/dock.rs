@@ -107,7 +107,7 @@ impl egui_dock::TabViewer for App {
     type Tab = DockWindows;
 
     fn id(&mut self, tab: &mut Self::Tab) -> egui::Id {
-        format!("tab-{}", tab.title()).into()
+        egui::Id::unique(format!("tab-{}", tab.title()))
     }
 
     fn title(&mut self, tab: &mut Self::Tab) -> egui::WidgetText {

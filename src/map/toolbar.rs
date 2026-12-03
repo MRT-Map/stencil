@@ -167,7 +167,7 @@ impl MapWindow {
 
                 ui.scope_builder(
                     egui::UiBuilder::new()
-                        .id("right toolbar".into())
+                        .scope_id(egui::Id::unique("right toolbar"))
                         .layout(egui::Layout::right_to_left(egui::Align::RIGHT)),
                     |ui| {
                         if ui

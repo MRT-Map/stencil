@@ -60,7 +60,6 @@ macro_rules! settings {
         pub struct [<$Ty Default>];
         impl [<$Ty Default>] {
             $(
-                #[expect(clippy::allow_attributes)]
                 #[allow(clippy::float_cmp)]
                 fn $field(v: &$field_ty) -> bool {
                     *v == <$Ty>::default().$field

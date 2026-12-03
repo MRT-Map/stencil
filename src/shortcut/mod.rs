@@ -65,43 +65,25 @@ pub enum ShortcutAction {
 impl App {
     #[tracing::instrument(skip_all)]
     pub fn shortcuts(&mut self, ctx: &egui::Context) {
-        let mut eframe_workaround_used = false;
         for shortcut in self.settings.shortcut.shortcuts_ordered() {
             let action = self.settings.shortcut.shortcut_to_action(shortcut).unwrap();
-            if ctx.egui_wants_keyboard_input() {
+            if !ctx.input_mut(|i| i.consume_shortcut(&shortcut)) {
                 continue;
             }
-            if !ctx.input_mut(|i| i.consume_shortcut(&shortcut)) {
-                if !eframe_workaround_used
-                    && ctx.input_mut(|i| match shortcut {
-                        egui::KeyboardShortcut {
-                            modifiers,
-                            logical_key: egui::Key::C,
-                        } => {
-                            i.modifiers.matches_logically(modifiers)
-                                && i.events.iter().any(|e| matches!(e, egui::Event::Copy))
-                        }
-                        egui::KeyboardShortcut {
-                            modifiers,
-                            logical_key: egui::Key::X,
-                        } => {
-                            i.modifiers.matches_logically(modifiers)
-                                && i.events.iter().any(|e| matches!(e, egui::Event::Cut))
-                        }
-                        egui::KeyboardShortcut {
-                            modifiers,
-                            logical_key: egui::Key::V,
-                        } => {
-                            i.modifiers.matches_logically(modifiers)
-                                && i.events.iter().any(|e| matches!(e, egui::Event::Paste(_)))
-                        }
-                        _ => false,
-                    })
+            if ctx.egui_wants_keyboard_input() {
+                if !shortcut
+                    .modifiers
+                    .matches_logically(egui::Modifiers::COMMAND)
                 {
-                    eframe_workaround_used = true;
-                } else {
                     continue;
                 }
+                match shortcut.logical_key {
+                    egui::Key::C => ctx.send_viewport_cmd(egui::ViewportCommand::RequestCopy),
+                    egui::Key::X => ctx.send_viewport_cmd(egui::ViewportCommand::RequestCut),
+                    egui::Key::V => ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaste),
+                    _ => continue,
+                }
+                continue;
             }
 
             self.run_action(ctx, action, Some(shortcut));
