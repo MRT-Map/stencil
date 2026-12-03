@@ -30,13 +30,13 @@ impl MapWindow {
         else {
             response
                 .ctx
-                .data_mut(|a| a.insert_temp(Self::HOVERED_OVER_CTX_MENU.into(), false));
+                .data_mut(|a| a.insert_temp(egui::Id::unique(Self::HOVERED_OVER_CTX_MENU), false));
             return;
         };
 
         response.ctx.data_mut(|a| {
             a.insert_temp(
-                Self::HOVERED_OVER_CTX_MENU.into(),
+                egui::Id::unique(Self::HOVERED_OVER_CTX_MENU),
                 ctx_menu_response.contains_pointer(),
             );
         });

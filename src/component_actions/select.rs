@@ -24,7 +24,7 @@ impl MapWindow {
             return;
         }
 
-        let id = "marquee select".into();
+        let id = egui::Id::unique("marquee select");
         if let Some(cursor_world_pos) = app.ui.map.cursor_world_pos {
             if response.drag_started_by2(egui::PointerButton::Primary)
                 && response

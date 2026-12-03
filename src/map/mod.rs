@@ -128,7 +128,7 @@ impl MapWindow {
                 if app.ui.map.hovered_component.is_some() {
                     ctx.set_cursor_icon(egui::CursorIcon::PointingHand);
                 } else if ctx.data(|d| {
-                    d.get_temp::<geo::Coord<Nnf32>>("marquee select".into())
+                    d.get_temp::<geo::Coord<Nnf32>>(egui::Id::unique("marquee select"))
                         .is_some()
                 }) {
                     ctx.set_cursor_icon(egui::CursorIcon::Crosshair);
@@ -213,7 +213,9 @@ impl MapWindow {
             response
                 .ctx
                 .data_mut(|a| {
-                    *a.get_temp_mut_or_default::<bool>(Self::HOVERED_OVER_CTX_MENU.into())
+                    *a.get_temp_mut_or_default::<bool>(egui::Id::unique(
+                        Self::HOVERED_OVER_CTX_MENU,
+                    ))
                 })
                 .then(|| ctx.pointer_latest_pos())
                 .flatten()

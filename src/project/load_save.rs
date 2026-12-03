@@ -484,7 +484,7 @@ impl App {
         if self.project.path.is_none() || self.settings.misc.autosave_duration_mins == 0 {
             return;
         }
-        let id = egui::Id::new(Self::LAST_SAVE);
+        let id = egui::Id::unique(Self::LAST_SAVE);
         let Some(last_save) = ctx.data(|d| d.get_temp::<ZonedDateTime>(id)) else {
             ctx.data_mut(|d| d.insert_temp(id, ZonedDateTime::now()));
             return;

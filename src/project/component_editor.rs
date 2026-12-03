@@ -618,7 +618,7 @@ impl ComponentEditorWindow {
     ) -> Vec<String> {
         let mut changed = Vec::<String>::new();
 
-        let id = format!("{path} new key").into();
+        let id = egui::Id::unique(format!("{path} new key"));
         let mut new_key = ui.data_mut(|d| d.get_persisted::<String>(id).unwrap_or_default());
 
         egui_extras::TableBuilder::new(ui)

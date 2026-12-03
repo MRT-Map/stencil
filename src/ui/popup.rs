@@ -25,7 +25,7 @@ enum_dispatch! {
                 .collapsible(false)
                 .resizable(false)
                 .anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO)
-                .id(egui::Id::new(self.id()))
+                .id(egui::Id::unique(self.id()))
         }
         fn ui(&mut self, app: &mut App, ui: &mut egui::Ui) -> bool;
     }
