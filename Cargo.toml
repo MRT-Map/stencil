@@ -49,7 +49,7 @@ pla = { path = "pla", features = ["serde", "geo", "emath037", "bezier-epaint037"
 
 etcetera = "=0.11.0"
 zip = "=9.9.0"
-jiff = "=1.0.3"
+jiff = "=1.1.0"
 
 bimap = { version = "=0.6.3", features = ["serde"] }
 strum = { version = "=0.28.0", features = ["derive"] }
