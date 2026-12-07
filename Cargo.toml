@@ -39,7 +39,7 @@ color-backtrace = "=0.7.4"
 futures-lite = "=2.7.0"
 async-executor = { version = "=1.14.1", features = ["static"] }
 
-ehttp = { version = "=0.7.3", features = ["json", "native-async"] }
+ehttp = { version = "=0.8.0", features = ["json", "native-async"] }
 url = "=2.5.9"
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_with = { version = "=3.25.0", features = ["base64"] }
