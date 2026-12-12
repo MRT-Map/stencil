@@ -57,7 +57,7 @@ strum = { version = "=0.28.0", features = ["derive"] }
 geo = { version = "=0.34.0" }
 lru = "=0.19.2"
 #semver = "=1.0.28"
-rand = "=0.10.4"
+rand = "=0.10.5"
 crossbeam-channel = "=0.5.17"
 
 eyre = "=0.6.14"
