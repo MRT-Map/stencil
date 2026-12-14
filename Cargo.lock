@@ -1387,7 +1387,7 @@ checksum = "415c7371df0c92b5ec5212afc03cf24fafc9bf1ff018cd8f6313ebef1cc6259d"
 dependencies = [
  "ahash",
  "egui",
- "ehttp",
+ "ehttp 0.7.3",
  "enum-map",
  "image",
  "itertools",
@@ -1444,9 +1444,24 @@ version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4d1c51126a4e8242c5b3bcd4c5b350ed3540f0c13c10e0c3c840a3833fa3474c"
 dependencies = [
+ "document-features",
+ "js-sys",
+ "ureq",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
+name = "ehttp"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8cb73c2ecc635ddc82e3a81ba05abef30cea17635c8bc8efd4dc9831c78a562d"
+dependencies = [
  "async-channel",
  "document-features",
  "js-sys",
+ "rustls",
  "serde",
  "serde_json",
  "ureq",
@@ -4826,7 +4841,7 @@ dependencies = [
  "egui_dock",
  "egui_extras",
  "egui_layout_job_macro",
- "ehttp",
+ "ehttp 0.8.0",
  "embed-resource",
  "etcetera",
  "eyre",
