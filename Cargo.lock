@@ -1276,7 +1276,7 @@ dependencies = [
  "bitflags 2.13.2",
  "emath",
  "epaint",
- "itertools",
+ "itertools 0.15.0",
  "log",
  "nohash-hasher",
  "profiling",
@@ -1390,7 +1390,7 @@ dependencies = [
  "ehttp 0.7.3",
  "enum-map",
  "image",
- "itertools",
+ "itertools 0.15.0",
  "log",
  "mime_guess2",
  "profiling",
@@ -1417,7 +1417,7 @@ version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "534f6eb5f44aeb8649b86ab2386efbd0bfafdf3273074af88ff19745346dae96"
 dependencies = [
- "itertools",
+ "itertools 0.15.0",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -2528,6 +2528,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "itertools"
+version = "0.16.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "de7aab33a5f321dcd218eee5771b2b5fab21fcc09c39b40b7e2adb8fd882bfe8"
+dependencies = [
+ "either",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2863,7 +2872,7 @@ checksum = "49354a24c4bee7fe4e9e75727ad49293d88be32b218b787456827612b430b983"
 dependencies = [
  "cargo_metadata",
  "git2",
- "itertools",
+ "itertools 0.15.0",
  "log",
  "rayon",
  "rmp-serde",
@@ -3805,7 +3814,7 @@ dependencies = [
  "epaint",
  "geo",
  "glam",
- "itertools",
+ "itertools 0.15.0",
  "ordered-float",
  "rmp-serde",
  "serde",
@@ -4847,7 +4856,7 @@ dependencies = [
  "eyre",
  "futures-lite",
  "geo",
- "itertools",
+ "itertools 0.16.0",
  "jiff 1.1.1",
  "lazy-regex",
  "license-retriever",
