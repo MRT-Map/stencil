@@ -30,7 +30,7 @@ wgpu-types = { version = "=30.0.2", features = ["serde"] }
 rfd = "=0.18.0"
 
 tracing = "=0.1.45"
-tracing-appender = "=0.2.5"
+tracing-appender = "=0.2.6"
 tracing-subscriber = { version = "=0.3.24", features = ["env-filter"] }
 color-spantrace = "=0.3.0"
 tracing-error = "=0.2.1"
