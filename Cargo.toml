@@ -55,7 +55,7 @@ jiff = "=1.1.1"
 bimap = { version = "=0.6.3", features = ["serde"] }
 strum = { version = "=0.28.0", features = ["derive"] }
 geo = { version = "=0.34.0" }
-lru = "=0.19.2"
+lru = "=0.19.3"
 #semver = "=1.0.28"
 rand = "=0.10.5"
 crossbeam-channel = "=0.5.17"
